@@ -1,0 +1,212 @@
+# =============================================================================
+# 示例配置档：中文技术文档（GJB 438C 类文档常用体例）
+#
+# 用法：
+#   1) 直接套用：      mdword md2docx 文档.md 文档.docx -p profiles/gjb-tech.yaml
+#   2) 换成自家模板：  mdword learn 你的模板.docx out/my-profile.yaml
+#                     然后把 out/my-profile.yaml 里的 template 指过去，其余按需微调
+#   3) 反向（Word→MD）：mdword docx2md 外部文档.docx out.md -p profiles/gjb-tech.yaml
+#
+# 与 default.yaml 的差异只有：字体字号、页边距、页眉页脚、封面字段、常用术语替换示例。
+# =============================================================================
+version: 1
+name: gjb-tech
+template: null
+
+page:
+  size: A4
+  orientation: portrait
+  margins: { top: 2.54cm, bottom: 2.54cm, left: 3.0cm, right: 2.6cm, header: 1.5cm, footer: 1.5cm, gutter: 0 }
+  grid: auto
+  paginate: { separateFront: true, bodyStart: 1, bodyFormat: decimal }
+
+theme:
+  fonts:
+    ascii: Times New Roman
+    eastAsia: 宋体
+    headingAscii: Arial
+    headingEastAsia: 黑体
+    mono: Consolas
+  colors:
+    text: '000000'
+    heading: '000000'
+    accent: '1F3864'
+    border: '808080'
+    codeBg: 'F5F5F5'
+    quoteBar: 'C0C0C0'
+    tableHeadBg: 'EDF3FA'
+
+styles:
+  body:
+    font: { size: 12pt, eastAsia: 宋体, ascii: Times New Roman }
+    para: { align: both, line: 1.5, spaceBefore: 0pt, spaceAfter: 0pt, firstLineChars: 200 }
+  h1:
+    font: { size: 16pt, bold: true, eastAsia: 黑体, ascii: Arial }
+    para: { align: left, line: 1.5, spaceBefore: 18pt, spaceAfter: 12pt, outlineLvl: 0, keepNext: true, pageBreakBefore: false }
+  h2:
+    font: { size: 14pt, bold: true, eastAsia: 黑体, ascii: Arial }
+    para: { align: left, line: 1.5, spaceBefore: 12pt, spaceAfter: 6pt, outlineLvl: 1, keepNext: true }
+  h3:
+    font: { size: 12pt, bold: true, eastAsia: 黑体, ascii: Arial }
+    para: { align: left, line: 1.5, spaceBefore: 9pt, spaceAfter: 6pt, outlineLvl: 2, keepNext: true }
+  h4:
+    font: { size: 12pt, bold: true, eastAsia: 楷体 }
+    para: { align: left, line: 1.5, spaceBefore: 6pt, spaceAfter: 3pt, outlineLvl: 3, keepNext: true }
+  list:
+    font: { size: 12pt }
+    para: { align: left, line: 1.5 }
+  quote:
+    font: { size: 10.5pt, color: '595959' }
+    para: { align: left, line: 1.4, left: 0.6cm, spaceBefore: 3pt, spaceAfter: 3pt, borders: { left: { style: single, size: 18, color: 'C0C0C0', space: 6 } } }
+  hrStyle:
+    para: { align: left, line: 1.0, spaceBefore: 6pt, spaceAfter: 6pt }
+  code:
+    font: { size: 9pt, ascii: Consolas, eastAsia: 宋体 }
+    para:
+      align: left
+      line: 1.0
+      spaceBefore: 0pt
+      spaceAfter: 0pt
+      snapToGrid: false
+      left: 0.3cm
+      right: 0.3cm
+      shading: F5F5F5
+      borders: { all: { style: single, size: 4, color: 'D0D0D0', space: 2 } }
+  codeInline:
+    font: { size: 10.5pt, ascii: Consolas, eastAsia: 宋体, shading: 'F0F0F0' }
+  table:
+    font: { size: 10.5pt }
+    para: { line: 1.15 }
+    cellMargin: 0.08cm
+    borders: { style: single, size: 4, color: '808080' }
+  tableHead:
+    font: { size: 10.5pt, bold: true }
+    para: { align: center, line: 1.15 }
+    shading: EDF3FA
+  caption:
+    font: { size: 10.5pt }
+    para: { align: center, line: 1.2, spaceBefore: 3pt, spaceAfter: 6pt }
+  coverTitle:
+    font: { size: 26pt, bold: true, eastAsia: 黑体 }
+    para: { align: center, spaceBefore: 0pt, spaceAfter: 18pt }
+  coverSubtitle:
+    font: { size: 16pt, bold: true, eastAsia: 楷体 }
+    para: { align: center, spaceBefore: 0pt, spaceAfter: 10pt }
+  coverMeta:
+    font: { size: 14pt }
+    para: { align: center, line: 1.6 }
+  tocTitle:
+    font: { size: 16pt, bold: true, eastAsia: 黑体 }
+    para: { align: center, spaceBefore: 0pt, spaceAfter: 12pt }
+  tocEntry:
+    font: { size: 12pt }
+    para: { align: left, line: 1.4 }
+  header:
+    font: { size: 9pt, color: '595959' }
+    para: { align: left, line: 1.0 }
+  footer:
+    font: { size: 10.5pt }
+    para: { align: center, line: 1.0 }
+
+map:
+  heading1: { role: h1 }
+  heading2: { role: h2 }
+  heading3: { role: h3 }
+  heading4: { role: h4 }
+  heading5: { role: h4 }
+  heading6: { role: h4 }
+  paragraph: { role: body }
+  list: { role: list }
+  blockquote: { role: quote }
+  codeBlock: { role: code }
+  inlineCode: { role: codeInline }
+  table: { role: table, headRole: tableHead }
+  caption: { role: caption }
+  image: { maxWidth: 90%, align: center, caption: true }
+  hr: { as: paragraphBorder }
+  pageBreak: { enabled: true }
+  callout: { role: quote }
+
+cover:
+  enabled: true
+  mode: generated
+  layout:
+    - { type: spacer, height: 3.5cm }
+    - { type: text, value: '{{ docNo }}', style: coverMeta, if: '{{ docNo }}' }
+    - { type: text, value: '{{ title }}', style: coverTitle }
+    - { type: text, value: '{{ subtitle }}', style: coverSubtitle, if: '{{ subtitle }}' }
+    - { type: spacer, height: 4cm }
+    - { type: text, value: '版本：{{ version }}', style: coverMeta, if: '{{ version }}' }
+    - { type: text, value: '编制单位：{{ company }}', style: coverMeta, if: '{{ company }}' }
+    - { type: text, value: '{{ date }}', style: coverMeta, if: '{{ date }}' }
+  pageBreakAfter: true
+
+toc:
+  enabled: true
+  depth: 3
+  title: 目　　录
+  style: tocTitle
+  pageBreakAfter: true
+  updateFieldsOnOpen: true
+
+headerFooter:
+  header:
+    left: '{title}'
+    right: '{docNo}'
+    style: header
+    borderBottom: { style: single, size: 4, color: '808080', space: 4 }
+  footer:
+    center: '第 {page} 页　共 {pages} 页'
+    style: footer
+
+replace:
+  normalize: []
+  tokens:
+    pattern: '\{\{\s*([\w.]+)\s*\}\}'
+    onMissing: warn
+  # 术语替换示例：只在正文生效，避免改坏代码与表格数据
+  rules: []
+  #  - { scope: text, find: '(?<![\w])API(?![\w])', replace: '接口' }
+  #  - { scope: text, find: '软件包软件', replace: '软件' }
+
+# 特殊附加示例：签署页 / 变更记录。取消注释即可生效。
+attach: []
+#  - { when: always, at: { end: doc, pageBreakBefore: true }, type: md, source: 'snippets/sign.md' }
+#  - { when: '{{ revisions }}', at: { after: 'h1:变更记录' }, type: text, value: '（见下表）' }
+
+# 特殊裁剪示例：只导出指定章节、丢掉草稿内容。
+crop:
+  includeSections: []
+  excludeSections: []
+  maxHeadingDepth: 6
+  dropNodes: []
+  stripFrontMatterKeys: []
+  limits: { textPerBlock: 0, tableRows: 0, imageCount: 0 }
+  table: { trimEmptyColumns: true, trimEmptyRows: true }
+  onOverflow: warn
+  # includeSections: ['1 *', '2 *']       # 只导出第 1、2 章
+  # excludeSections: ['*内部讨论*']
+  # stripFrontMatterKeys: [draft, notes]
+
+fromWord:
+  # 常见中文样式名 → MD 语义（模板反解后 learn 会自动补全，这里放通用兜底）
+  styleRole:
+    '标题 1': heading1
+    '标题 2': heading2
+    '标题 3': heading3
+    '标题 4': heading4
+    'Heading 1': heading1
+    'Heading 2': heading2
+    'Heading 3': heading3
+    '题注': caption
+    'Caption': caption
+    '引用': blockquote
+    'Quote': blockquote
+  fingerprintFallback: true
+  headingBySize: true
+  aggregate: { list: true, code: true, quote: true, table: true }
+  image: { dir: assets, namePattern: 'img-{n}.{ext}', keepSize: true }
+  table: { headerRowByFirstRow: true }
+
+fidelity:
+  anchors: true

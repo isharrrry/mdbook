@@ -1,0 +1,70 @@
+{
+  "name": "@the50w/mdbook",
+  "version": "0.3.1",
+  "description": "Profile-driven Markdown ⇄ Word / HTML toolchain for single files and book collections, with template learning and documented loss boundaries.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/isharrrry/mdbook.git"
+  },
+  "keywords": [
+    "markdown",
+    "docx",
+    "word",
+    "converter",
+    "template",
+    "ooxml",
+    "docx2md",
+    "md2docx",
+    "md2html",
+    "book",
+    "html",
+    "mdast"
+  ],
+  "type": "module",
+  "bin": {
+    "mdbook": "./bin/mdbook.js"
+  },
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin",
+    "src",
+    "profiles",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check:boundaries": "node scripts/check-boundaries.mjs",
+    "md2docx": "node bin/mdbook.js",
+    "docx2md": "node bin/mdbook.js",
+    "md2html": "node bin/mdbook.js md2html",
+    "book:html": "node bin/mdbook.js book html",
+    "book:docx": "node bin/mdbook.js book docx",
+    "book:import": "node bin/mdbook.js book import",
+    "learn": "node bin/mdbook.js learn"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "fast-xml-parser": "^4.5.0",
+    "image-size": "^1.1.1",
+    "jszip": "^3.10.1",
+    "marked": "^16.4.2",
+    "mdast-util-from-markdown": "^2.0.2",
+    "mdast-util-gfm": "^3.0.0",
+    "mdast-util-to-markdown": "^2.1.2",
+    "mermaid": "^11.17.2",
+    "micromark-extension-gfm": "^3.0.0",
+    "yaml": "^2.5.1"
+  },
+  "optionalDependencies": {
+    "word-extractor": "^1.0.4"
+  }
+}

@@ -1,0 +1,266 @@
+# =============================================================================
+# mdword 配置档（Profile）—— MD ⇄ Word 转换的「唯一真相源」
+#
+# 三段式映射：MD 元素名 --map--> 语义角色(role) --styles--> 排版参数
+#   · 换模板只改 styles / template，map 不动
+#   · 单位可直接写 "10.5pt" / "2.54cm" / 21（half-point）/ 567（twip）
+#   · 可用 $theme.colors.xxx / $theme.fonts.xxx 引用主题
+#   · 未知键会被忽略并在报告里告警，不会静默生效
+# =============================================================================
+version: 1
+name: default
+# Word 模板（.docx）。留空则用内置骨架（仅 Normal 样式）。
+# 模板提供：styles.xml / numbering.xml / theme / 页眉页脚 / 页面设置 / 字体表
+template: null
+# 模板正文的处理方式：replace（整体替换，默认）| keep（先保留模板正文，再把正文接在后面）
+# 若模板里存在 {{cover}} / {{toc}} / {{content}} 锚点段落，则按锚点就地替换，忽略本开关
+templateMode: replace
+
+# ---------------------------------------------------------------- 页面与分节
+page:
+  size: A4                     # A4 | A3 | Letter | { w: 21cm, h: 29.7cm }
+  orientation: portrait        # portrait | landscape
+  margins: { top: 2.54cm, bottom: 2.54cm, left: 3.17cm, right: 3.17cm, header: 1.5cm, footer: 1.75cm, gutter: 0 }
+  grid: auto                   # auto | none（none 关闭文档网格，代码块/表格更自由）
+  # 分节与页码：封面/目录单独一节且不显示页码；正文从 1 重新编号
+  paginate:
+    separateFront: true
+    bodyStart: 1
+    bodyFormat: decimal        # decimal | upperRoman | lowerRoman | upperLetter | none
+
+# ---------------------------------------------------------------- 主题
+theme:
+  fonts:
+    ascii: Times New Roman
+    eastAsia: 宋体
+    headingAscii: Times New Roman   # 标题西文
+    headingEastAsia: 宋体            # 标题中文（要黑体就改这里）
+    mono: Consolas
+  colors:
+    text: '000000'
+    heading: '1F3864'
+    accent: '2E74B5'
+    border: 'BFBFBF'
+    codeBg: 'F6F8FA'
+    quoteBar: 'C8CCD4'
+    tableHeadBg: 'EDF3FA'
+
+# ---------------------------------------------------------------- 角色样式
+# font.*  → w:rPr ；para.* → w:pPr ；inheritStyle=true 时只发 pStyle，全部交给模板样式
+styles:
+  body:
+    font: { size: 10.5pt, eastAsia: $theme.fonts.eastAsia, ascii: $theme.fonts.ascii, color: $theme.colors.text }
+    para: { align: both, line: 1.5, spaceBefore: 0pt, spaceAfter: 0pt, firstLineChars: 200 }
+  h1:
+    font: { size: 18pt, bold: true, italic: false, eastAsia: $theme.fonts.headingEastAsia, ascii: $theme.fonts.headingAscii, color: $theme.colors.heading }
+    para:
+      align: left
+      line: 1.5
+      spaceBefore: 12pt
+      spaceAfter: 12pt
+      outlineLvl: 0
+      keepNext: true
+      pageBreakBefore: false
+      borders: { bottom: { style: single, size: 6, color: $theme.colors.accent, space: 2 } }
+  h2:
+    font: { size: 15pt, bold: true, italic: false, eastAsia: $theme.fonts.headingEastAsia, ascii: $theme.fonts.headingAscii, color: $theme.colors.heading }
+    para: { align: left, line: 1.5, spaceBefore: 10pt, spaceAfter: 6pt, outlineLvl: 1, keepNext: true }
+  h3:
+    font: { size: 12pt, bold: true, italic: false, eastAsia: $theme.fonts.headingEastAsia, ascii: $theme.fonts.headingAscii }
+    para: { align: left, line: 1.5, spaceBefore: 8pt, spaceAfter: 4pt, outlineLvl: 2, keepNext: true }
+  h4:
+    font: { size: 10.5pt, bold: true, italic: false, eastAsia: $theme.fonts.headingEastAsia, ascii: $theme.fonts.headingAscii }
+    para: { align: left, line: 1.5, spaceBefore: 6pt, spaceAfter: 3pt, outlineLvl: 3, keepNext: true }
+  h5:
+    font: { size: 10.5pt, bold: true, italic: false, eastAsia: $theme.fonts.headingEastAsia, ascii: $theme.fonts.headingAscii }
+    para: { align: left, line: 1.5, spaceBefore: 6pt, spaceAfter: 3pt, outlineLvl: 4, keepNext: true }
+  h6:
+    font: { size: 10.5pt, italic: false, eastAsia: $theme.fonts.headingEastAsia, ascii: $theme.fonts.headingAscii }
+    para: { align: left, line: 1.5, spaceBefore: 6pt, spaceAfter: 3pt, outlineLvl: 5, keepNext: true }
+  list:
+    font: { size: 10.5pt }
+    para: { align: left, line: 1.5, spaceBefore: 0pt, spaceAfter: 0pt }
+  quote:
+    font: { size: 10.5pt, color: '595959' }
+    para:
+      align: left
+      line: 1.4
+      left: 0.6cm
+      spaceBefore: 3pt
+      spaceAfter: 3pt
+      borders: { left: { style: single, size: 18, color: $theme.colors.quoteBar, space: 6 } }
+  hrStyle:
+    para: { align: left, line: 1.0, spaceBefore: 6pt, spaceAfter: 6pt }
+  code:                          # 代码块（整段）
+    font: { size: 9pt, ascii: $theme.fonts.mono, eastAsia: $theme.fonts.eastAsia }
+    para:
+      align: left
+      line: 1.0
+      spaceBefore: 0pt
+      spaceAfter: 0pt
+      snapToGrid: false
+      left: 0.3cm
+      right: 0.3cm
+      shading: $theme.colors.codeBg
+      borders: { all: { style: single, size: 4, color: $theme.colors.border, space: 2 } }
+  codeInline:                    # 行内代码
+    font: { size: 9.5pt, ascii: $theme.fonts.mono, eastAsia: $theme.fonts.eastAsia, shading: 'F0F0F0' }
+  table:
+    font: { size: 9.5pt }
+    para: { line: 1.15, spaceBefore: 0pt, spaceAfter: 0pt }
+    cellMargin: 0.1cm
+    borders: { style: single, size: 4, color: $theme.colors.border }
+  tableHead:
+    font: { size: 9.5pt, bold: true }
+    para: { align: center, line: 1.15, spaceBefore: 0pt, spaceAfter: 0pt }
+    shading: $theme.colors.tableHeadBg
+  caption:
+    font: { size: 9pt }
+    para: { align: center, line: 1.2, spaceBefore: 3pt, spaceAfter: 6pt }
+  coverTitle:
+    font: { size: 26pt, bold: true, eastAsia: $theme.fonts.headingEastAsia }
+    para: { align: center, spaceBefore: 0pt, spaceAfter: 12pt }
+  coverSubtitle:
+    font: { size: 16pt, bold: true }
+    para: { align: center, spaceBefore: 0pt, spaceAfter: 8pt }
+  coverMeta:
+    font: { size: 12pt }
+    para: { align: center, line: 1.5, spaceBefore: 0pt, spaceAfter: 0pt }
+  tocTitle:
+    font: { size: 16pt, bold: true, eastAsia: $theme.fonts.headingEastAsia }
+    para: { align: center, spaceBefore: 0pt, spaceAfter: 12pt }
+  tocEntry:
+    font: { size: 10.5pt }
+    para: { align: left, line: 1.4, spaceBefore: 0pt, spaceAfter: 0pt }
+  header:
+    font: { size: 9pt, color: '595959' }
+    para: { align: left, line: 1.0, spaceBefore: 0pt, spaceAfter: 0pt }
+  footer:
+    font: { size: 9pt, color: '595959' }
+    para: { align: center, line: 1.0, spaceBefore: 0pt, spaceAfter: 0pt }
+
+# ---------------------------------------------------------------- 元素 → 角色
+map:
+  heading1: { role: h1 }
+  heading2: { role: h2 }
+  heading3: { role: h3 }
+  heading4: { role: h4 }
+  heading5: { role: h5 }
+  heading6: { role: h6 }
+  paragraph: { role: body }
+  list: { role: list }
+  blockquote: { role: quote }
+  codeBlock: { role: code }
+  inlineCode: { role: codeInline }
+  # 表格列的宽度按"字数权重"自动分配；zebra 给数据行隔行浅底色（false 关闭）
+  table: { role: table, headRole: tableHead, landscapeAtPages: 1, landscapeAtColumns: 0, zebra: 'F2F5FA' }
+  caption: { role: caption }
+  image: { maxWidth: 90%, align: center, caption: true }
+  hr: { as: paragraphBorder }    # paragraphBorder | pageBreak
+  pageBreak: { enabled: true }
+  callout: { role: quote }       # > [!NOTE] 形式的 GFM alert
+
+# ---------------------------------------------------------------- 图渲染
+# mermaid 代码块渲染成图片再插进 Word（离线：借本机 Edge/Chrome 的 headless 截图）。
+# 渲染不了时自动退回「代码块 + 告警」，不会静默丢内容。
+render:
+  mermaid:
+    enabled: true
+    theme: default               # mermaid 主题名，如 default | dark | forest | neutral
+    scale: 2                     # 位图倍率，2 = 2 倍像素（清晰度与体积的平衡）
+    # browser: C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe   # 留空则自动探测
+    # landscapeWhenWider: true   # 打开后：比正文宽的图各自独占一页横向（页面会横竖交替）
+  svg:
+    convert: true                # SVG 转 PNG 再内嵌（Word 2016 以前与多数 WPS 不认 SVG）
+
+# ---------------------------------------------------------------- 收尾
+# mdword 不实现排版引擎，目录页码要靠 Word 打开时算。打开即用就让它跑一遍：
+finalize:
+  updateFields: true             # Windows + 装了 Word/WPS 时，转换后自动更新目录与页码并保存
+
+# ---------------------------------------------------------------- 封面
+cover:
+  enabled: true
+  mode: generated                # generated | anchor | none
+  anchor: '{{cover}}'            # anchor 模式：模板正文里只含该文本的段落被替换
+  # generated 模式的布局，按顺序渲染；text 支持 {{token}} 变量
+  layout:
+    - { type: spacer, height: 3cm }
+    - { type: text, value: '{{ title }}', style: coverTitle }
+    - { type: text, value: '{{ subtitle }}', style: coverSubtitle, if: '{{ subtitle }}' }
+    - { type: spacer, height: 5cm }
+    - { type: text, value: '文档编号：{{ docNo }}', style: coverMeta, if: '{{ docNo }}' }
+    - { type: text, value: '版本：{{ version }}', style: coverMeta, if: '{{ version }}' }
+    - { type: text, value: '{{ company }}', style: coverMeta, if: '{{ company }}' }
+    - { type: text, value: '{{ date }}', style: coverMeta, if: '{{ date }}' }
+  pageBreakAfter: true
+
+# ---------------------------------------------------------------- 目录
+toc:
+  enabled: true
+  depth: 3
+  title: 目　　录
+  style: tocTitle
+  pageBreakAfter: true
+  updateFieldsOnOpen: true       # 写入 settings.xml <w:updateFields>，Word 打开即刷新
+
+# ---------------------------------------------------------------- 页眉页脚
+# 占位符：{page} {pages} {title} {docNo} {version}
+headerFooter:
+  header:
+    left: '{title}'
+    right: ''
+    style: header
+    borderBottom: { style: single, size: 4, color: $theme.colors.border, space: 4 }
+  footer:
+    center: '第 {page} 页 / 共 {pages} 页'
+    style: footer
+
+# ---------------------------------------------------------------- 特殊替换
+replace:
+  # 顺序敏感：按 order 升序执行；on: md | docx | both（默认 both）
+  # 默认全空：替换是有副作用的能力，必须由使用者显式开启
+  normalize: []
+  #  - { order: 10, find: '\r\n', replace: '\n', flags: g, on: md }
+  #  - { order: 20, find: '（', replace: '(', on: both }
+  #  - { order: 30, find: ',', replace: '，' }   # 示例：半角逗号转全角
+  tokens:
+    pattern: '\{\{\s*([\w.]+)\s*\}\}'
+    onMissing: warn              # warn | keep | empty
+  # 作用域化正则替换：scope = text | heading | code | table | link
+  rules: []
+  #  - { scope: text, find: '(?<![\w])API(?![\w])', replace: '接口', flags: g }
+  #  - { scope: table, find: 'N/A', replace: '—' }
+
+# ---------------------------------------------------------------- 特殊附加
+# type: md（插入 md 片段文件） | text（纯文本段落） | pageBreak
+attach: []
+#  - { when: 'always', at: { end: doc }, type: md, source: 'snippets/sign.md', style: body }
+#  - { when: '{{ appendix }}', at: { after: 'h1:附录' }, type: md, source: 'snippets/appendix.md' }
+#  - { when: 'always', at: { end: doc, pageBreakBefore: true }, type: text, value: '（本页为签署页）' }
+
+# ---------------------------------------------------------------- 特殊裁剪
+crop:
+  includeSections: []            # 章节白名单（支持 * 通配，按标题文本匹配）
+  excludeSections: []            # 章节黑名单（优先级高于白名单）
+  maxHeadingDepth: 6             # 超过该层级的标题降级为正文
+  dropNodes: []                  # paragraph? html? footnote? 例如 ['html']
+  stripFrontMatterKeys: []
+  limits: { textPerBlock: 0, tableRows: 0, imageCount: 0 }   # 0 = 不限
+  table: { trimEmptyColumns: true, trimEmptyRows: true }
+  onOverflow: warn               # warn（只告警不改内容）| truncate（截断）| error（抛错）
+
+# ---------------------------------------------------------------- Word → MD
+fromWord:
+  # 模板/文档里的样式名或 styleId → MD 元素 的反向索引（learn 会自动填充）
+  styleRole: {}
+  fingerprintFallback: true      # 无 pStyle 时按等宽字体/字号指纹推断（无样式中文文档靠它）
+  headingBySize: true            # 按字号推断标题层级（优先用配置档里声明的标题字号）
+  # 段落聚合开关：关掉就退回成普通段落
+  aggregate: { list: true, code: true, quote: true, table: true }
+  image: { dir: assets, namePattern: 'img-{n}.{ext}', keepSize: true }
+  table: { headerRowByFirstRow: true }
+
+# ---------------------------------------------------------------- 保真与往返
+fidelity:
+  anchors: true                  # 标题确定性锚点，双向链接不断

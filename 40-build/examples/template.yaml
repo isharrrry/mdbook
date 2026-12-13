@@ -1,0 +1,485 @@
+﻿# mdword 配置档 —— 反解自「template.docx」
+# 同一个文件驱动两个方向：
+#   md → docx ：styles / map / cover / toc / headerFooter / replace / attach / crop
+#   docx → md ：fromWord（样式名→元素的反查表 + 指纹推断开关）
+# ⚠ 2 项判定置信度 < 0.7，需要你确认；明细见文件末尾 review: 段（不影响使用，可整段删除）
+
+version: 1
+name: template
+template: template.docx
+templateMode: replace
+page:
+  size:
+    w: 11906twip
+    h: 16838twip
+  orientation: portrait
+  margins:
+    top: 1474twip
+    bottom: 1361twip
+    left: 1701twip
+    right: 1474twip
+    header: 1.5cm
+    footer: 1.75cm
+    gutter: 0
+  grid: auto
+  paginate:
+    separateFront: true
+    bodyStart: 1
+    bodyFormat: decimal
+theme:
+  fonts:
+    ascii: Times New Roman
+    eastAsia: 仿宋
+    headingAscii: Arial
+    headingEastAsia: 黑体
+    mono: Consolas
+  colors:
+    text: "000000"
+    heading: 1F3864
+    accent: 2E74B5
+    border: BFBFBF
+    codeBg: F6F8FA
+    quoteBar: C8CCD4
+    tableHeadBg: EDF3FA
+styles:
+  body:
+    font:
+      size: 12pt
+      eastAsia: 仿宋
+      ascii: Times New Roman
+      color: "000000"
+    para:
+      align: both
+      line: 1.75
+      spaceBefore: 0twip
+      spaceAfter: 0twip
+      firstLineChars: 2
+  h1:
+    font:
+      size: 20pt
+      bold: true
+      eastAsia: 黑体
+      ascii: Arial
+      color: 1F3864
+    para:
+      align: center
+      line: 1.5
+      spaceBefore: 0twip
+      spaceAfter: 360twip
+      outlineLvl: 0
+      keepNext: true
+      pageBreakBefore: false
+      borders:
+        bottom:
+          style: single
+          size: 6
+          color: 2E74B5
+          space: 2
+    styleId: Heading1
+    inheritStyle: true
+  h2:
+    font:
+      size: 15pt
+      bold: true
+      eastAsia: 黑体
+      ascii: Arial
+      color: 1F3864
+    para:
+      align: left
+      line: 1.5
+      spaceBefore: 240twip
+      spaceAfter: 120twip
+      outlineLvl: 1
+      keepNext: true
+    styleId: Heading2
+    inheritStyle: true
+  h3:
+    font:
+      size: 13pt
+      bold: true
+      eastAsia: 黑体
+      ascii: Arial
+    para:
+      align: left
+      line: 1.5
+      spaceBefore: 200twip
+      spaceAfter: 80twip
+      outlineLvl: 2
+      keepNext: true
+    styleId: Heading3
+    inheritStyle: true
+  h4:
+    font:
+      size: 10.5pt
+      bold: true
+    para:
+      align: left
+      line: 1.5
+      spaceBefore: 6pt
+      spaceAfter: 3pt
+      outlineLvl: 3
+      keepNext: true
+    styleId: Heading4
+    inheritStyle: true
+  h5:
+    font:
+      size: 10.5pt
+      bold: true
+      italic: true
+    para:
+      align: left
+      line: 1.5
+      spaceBefore: 6pt
+      spaceAfter: 3pt
+      outlineLvl: 4
+      keepNext: true
+    styleId: Heading5
+    inheritStyle: true
+  h6:
+    font:
+      size: 10.5pt
+      italic: true
+    para:
+      align: left
+      line: 1.5
+      spaceBefore: 6pt
+      spaceAfter: 3pt
+      outlineLvl: 5
+      keepNext: true
+    styleId: Heading6
+    inheritStyle: true
+  list:
+    font:
+      size: 10.5pt
+    para:
+      align: left
+      line: 1.5
+      spaceBefore: 0pt
+      spaceAfter: 0pt
+  quote:
+    font:
+      size: 11pt
+      color: "595959"
+      ascii: Times New Roman
+      eastAsia: 仿宋
+    para:
+      align: left
+      line: 1.4
+      left: 340twip
+      spaceBefore: 60twip
+      spaceAfter: 60twip
+      borders:
+        left:
+          style: single
+          size: 18
+          color: C8CCD4
+          space: 6
+  hrStyle:
+    para:
+      align: left
+      line: 1
+      spaceBefore: 6pt
+      spaceAfter: 6pt
+  code:
+    font:
+      size: 9.5pt
+      ascii: Consolas
+      eastAsia: 宋体
+    para:
+      align: left
+      line: 1
+      spaceBefore: 0twip
+      spaceAfter: 0twip
+      snapToGrid: false
+      left: 170twip
+      right: 0.3cm
+      shading: F6F8FA
+      borders:
+        all:
+          style: single
+          size: 4
+          color: BFBFBF
+          space: 2
+  codeInline:
+    font:
+      size: 9.5pt
+      ascii: Consolas
+      eastAsia: 宋体
+      shading: F0F0F0
+  table:
+    font:
+      size: 10.5pt
+    para:
+      line: 1.15
+      spaceBefore: 0pt
+      spaceAfter: 0pt
+    cellMargin: 0.1cm
+  tableHead:
+    font:
+      size: 9.5pt
+      bold: true
+    para:
+      align: center
+      line: 1.15
+      spaceBefore: 0pt
+      spaceAfter: 0pt
+    shading: EEF2F8
+  caption:
+    font:
+      size: 9pt
+    para:
+      align: center
+      line: 1.2
+      spaceBefore: 3pt
+      spaceAfter: 6pt
+  coverTitle:
+    font:
+      size: 26pt
+      bold: true
+      eastAsia: 黑体
+    para:
+      align: center
+      spaceBefore: 0pt
+      spaceAfter: 12pt
+  coverSubtitle:
+    font:
+      size: 16pt
+      bold: true
+    para:
+      align: center
+      spaceBefore: 0pt
+      spaceAfter: 8pt
+  coverMeta:
+    font:
+      size: 12pt
+    para:
+      align: center
+      line: 1.5
+      spaceBefore: 0pt
+      spaceAfter: 0pt
+  tocTitle:
+    font:
+      size: 16pt
+      bold: true
+      eastAsia: 黑体
+    para:
+      align: center
+      spaceBefore: 0pt
+      spaceAfter: 12pt
+  tocEntry:
+    font:
+      size: 10.5pt
+    para:
+      align: left
+      line: 1.4
+      spaceBefore: 0pt
+      spaceAfter: 0pt
+  header:
+    font:
+      size: 9pt
+      color: "595959"
+    para:
+      align: left
+      line: 1
+      spaceBefore: 0pt
+      spaceAfter: 0pt
+  footer:
+    font:
+      size: 9pt
+      color: "595959"
+    para:
+      align: center
+      line: 1
+      spaceBefore: 0pt
+      spaceAfter: 0pt
+map:
+  heading1:
+    role: h1
+  heading2:
+    role: h2
+  heading3:
+    role: h3
+  heading4:
+    role: h4
+  heading5:
+    role: h5
+  heading6:
+    role: h6
+  paragraph:
+    role: body
+  list:
+    role: list
+  blockquote:
+    role: quote
+  codeBlock:
+    role: code
+  inlineCode:
+    role: codeInline
+  table:
+    role: table
+    headRole: tableHead
+  caption:
+    role: caption
+  image:
+    maxWidth: 90%
+    align: center
+    caption: true
+  hr:
+    as: paragraphBorder
+  pageBreak:
+    enabled: true
+  callout:
+    role: quote
+cover:
+  enabled: true
+  mode: generated
+  anchor: "{{cover}}"
+  layout:
+    - type: spacer
+      height: 3cm
+    - type: text
+      value: "{{ title }}"
+      style: coverTitle
+    - type: text
+      value: "{{ subtitle }}"
+      style: coverSubtitle
+      if: "{{ subtitle }}"
+    - type: spacer
+      height: 5cm
+    - type: text
+      value: 文档编号：{{ docNo }}
+      style: coverMeta
+      if: "{{ docNo }}"
+    - type: text
+      value: 版本：{{ version }}
+      style: coverMeta
+      if: "{{ version }}"
+    - type: text
+      value: "{{ company }}"
+      style: coverMeta
+      if: "{{ company }}"
+    - type: text
+      value: "{{ date }}"
+      style: coverMeta
+      if: "{{ date }}"
+  pageBreakAfter: true
+toc:
+  enabled: true
+  depth: 3
+  title: 目　　录
+  style: tocTitle
+  pageBreakAfter: true
+  updateFieldsOnOpen: true
+headerFooter:
+  header:
+    left: "{title}"
+    right: ""
+    style: header
+    borderBottom:
+      style: single
+      size: 4
+      color: BFBFBF
+      space: 4
+  footer:
+    center: 第 {page} 页 / 共 {pages} 页
+    style: footer
+replace:
+  normalize: []
+  tokens:
+    pattern: \{\{\s*([\w.]+)\s*\}\}
+    onMissing: warn
+  rules: []
+attach: []
+crop:
+  includeSections: []
+  excludeSections: []
+  maxHeadingDepth: 6
+  dropNodes: []
+  stripFrontMatterKeys: []
+  limits:
+    textPerBlock: 0
+    tableRows: 0
+    imageCount: 0
+  table:
+    trimEmptyColumns: true
+    trimEmptyRows: true
+  onOverflow: warn
+fromWord:
+  styleRole:
+    heading 1: heading1
+    Heading1: heading1
+    heading 2: heading2
+    Heading2: heading2
+    heading 3: heading3
+    Heading3: heading3
+    heading 4: heading4
+    Heading4: heading4
+    heading 5: heading5
+    Heading5: heading5
+    heading 6: heading6
+    Heading6: heading6
+  fingerprintFallback: true
+  headingBySize: true
+  aggregate:
+    list: true
+    code: true
+    quote: true
+    table: true
+  image:
+    dir: assets
+    namePattern: img-{n}.{ext}
+    keepSize: true
+  table:
+    headerRowByFirstRow: true
+fidelity:
+  anchors: true
+review:
+  - path: styles.body
+    role: body
+    confidence: 0.8
+    evidence: 出现 3 次的段落指纹（字号 24）
+  - path: styles.h1
+    role: h1
+    confidence: 0.95
+    evidence: 模板样式 Heading1（name=heading 1, outlineLvl=0）
+  - path: styles.h2
+    role: h2
+    confidence: 0.95
+    evidence: 模板样式 Heading2（name=heading 2, outlineLvl=1）
+  - path: styles.h3
+    role: h3
+    confidence: 0.95
+    evidence: 模板样式 Heading3（name=heading 3, outlineLvl=2）
+  - path: styles.h4
+    role: h4
+    confidence: 0.95
+    evidence: 模板样式 Heading4（name=heading 4, outlineLvl=3）
+  - path: styles.h5
+    role: h5
+    confidence: 0.95
+    evidence: 模板样式 Heading5（name=heading 5, outlineLvl=4）
+  - path: styles.h6
+    role: h6
+    confidence: 0.95
+    evidence: 模板样式 Heading6（name=heading 6, outlineLvl=5）
+  - path: fromWord.list
+    role: list
+    confidence: 0.9
+    evidence: 检测到编号列表定义，项目符号 • ◦ ▪
+  - path: styles.code
+    role: code
+    confidence: 0.65
+    evidence: 等宽字体 Consolas，1 段
+  - path: styles.quote
+    role: quote
+    confidence: 0.6
+    evidence: 带左边框的段落
+  - path: styles.table.borders
+    role: table
+    confidence: 0.7
+    evidence: 取自模板中第一张表的边框设置
+  - path: styles.table.font
+    role: table
+    confidence: 0.7
+    evidence: 模板表格内常用字号 10.5pt（16 段）
+

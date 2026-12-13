@@ -1,0 +1,13 @@
+book:
+  id: demo-book
+  title: mdbook 示例书
+  docNo: DEMO-BOOK
+  version: V0.1
+  classification: 内部
+  company: 示例公司
+  date: 2026-12-10
+parts:
+  - title: 1 开始
+    include:
+      - content/01-intro.md
+      - content/02-usage.md

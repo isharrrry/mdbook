@@ -1,0 +1,21 @@
+40-build/node_modules/
+
+# 生成物
+40-build/out/
+
+# 你自己用 learn 反解出来的模板配置（通常含公司/项目信息，别提交）
+40-build/templates/
+40-build/private/
+
+# 临时文件
+*.log
+tmp-*
+.mdword-verify/
+.DS_Store
+Thumbs.db
+
+# 工作区记忆（本地私有，不进开源仓）
+.workbuddy/
+
+# npm 打包产物
+*.tgz
